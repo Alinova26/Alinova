@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#073b63">
+<title>Product Admin | Alinova Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="products.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img src="assets/alinova-logo.png" alt="Alinova Horizon logo"></a><nav class="main-nav admin-nav"><a href="index.html">Website</a><a href="products.html">View products</a><a href="mailto:alinovahorizoncareservices@gmail.com" class="nav-cta">Support ↗</a></nav></div></header>
+<main class="container admin-shell">
+  <div class="admin-title"><span class="eyebrow">PRIVATE CATALOGUE MANAGEMENT</span><h1>Product <em>dashboard.</em></h1><p>Add products here. Saved products and images will appear on the public Products page automatically.</p></div>
+  <section id="setupNotice" class="setup-notice" hidden><strong>Supabase setup required</strong><p>Enter your Supabase Project URL and anon/public key in <code>supabase-config.js</code>, then complete the database and storage setup in <code>SUPABASE_SETUP.md</code>.</p></section>
+  <section id="loginCard" class="admin-login panel" hidden>
+    <h2>Administrator sign in</h2><p>Sign in with the administrator account created in your Supabase project.</p>
+    <form id="loginForm"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Admin email"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password"><button class="btn btn-primary" type="submit">Sign in securely →</button><p id="loginMessage" class="admin-message" role="status"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dashboard-bar"><div><strong>Manage your catalogue</strong><small id="signedInAs"></small></div><button id="logoutButton" class="small-outline" type="button">Sign out</button></div>
+    <div class="admin-columns">
+      <section class="panel">
+        <span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <label for="productName">Product name *</label><input id="productName" required maxlength="100" placeholder="e.g. Digital blood pressure monitor">
+          <div class="two-fields"><div><label for="productPrice">Price (₦) *</label><input id="productPrice" required type="number" min="0" step="0.01" placeholder="25000"></div><div><label for="productCategory">Category *</label><select id="productCategory" required><option>Medical Equipment</option><option>Consumables</option><option>Healthcare Essentials</option><option>Other</option></select></div></div>
+          <label for="productDescription">Description *</label><textarea id="productDescription" rows="5" maxlength="1000" required placeholder="Describe the product and its key features..."></textarea>
+          <label for="productImage">Product image <span class="optional">(required for new products)</span></label><input id="productImage" type="file" accept="image/png,image/jpeg,image/webp">
+          <small class="field-help">Use JPG, PNG or WebP, up to 5 MB. A new image can replace the current one when editing.</small>
+          <div id="imagePreview" class="image-preview" hidden><img id="previewImg" alt="Selected product preview"></div>
+          <div class="form-actions"><button id="saveButton" class="btn btn-primary" type="submit">Publish product →</button><button id="cancelButton" class="small-outline" type="button" hidden>Cancel edit</button></div>
+          <p id="formMessage" class="admin-message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel existing-panel"><span class="eyebrow">LIVE CATALOGUE</span><h2>Existing products</h2><p class="panel-sub">Edit details or remove products from the public catalogue.</p><div id="adminProducts" class="admin-products"><p>Loading your products…</p></div></section>
+    </div>
+  </section>
+</main>
+<footer class="footer admin-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Alinova Horizon Care Services Limited</span><a href="products.html">View public catalogue ↗</a></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script type="module" src="admin.js"></script>
+</body></html>
